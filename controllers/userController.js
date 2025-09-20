@@ -1,6 +1,29 @@
 const User = require('../models/User');
 
 const userController = {
+    showHomePage: async (req, res) => {
+        const user = await User.findOne({ isLoggedIn: true });
+        if (!user) {
+            return res.redirect('/login-33120374');
+        }
+
+        const UserModel = require('../models/User');
+        const RecipeModel = require('../models/Recipe');
+        const InventoryModel = require('../models/UserInventory');
+
+        const [userCount, recipeCount, inventoryCount] = await Promise.all([
+            UserModel.countDocuments(),
+            RecipeModel.countDocuments(),
+            InventoryModel.countDocuments()
+        ]);
+
+        res.render('index.ejs', {
+            user,
+            userCount,
+            recipeCount,
+            inventoryCount
+        });
+    },
     showRegistrationForm: (req, res) => {
         res.render('register.ejs', { error: null });
     },
@@ -34,7 +57,6 @@ const userController = {
             res.redirect('/login-33120374');
 
         } catch (error) {
-            console.log('Registration error:', error); // Log error for debugging
             let errorMessage = 'Registration failed';
             
             if (error.name === 'ValidationError') {

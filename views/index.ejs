@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Recipe Hub - Personal Meal Planning Assistant</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <header style="position: relative;">
+    <div style="position: absolute; top: 20px; right: 30px; text-align: right;">
+    Welcome, <%= user.fullname %> <br>
+    Email: <%= user.email %> <br>
+    User ID: <%= user.userId %> <br>
+    <a href="/logout-33120374?email=<%= user.email %>" style="text-decoration: underline;">Logout</a>
+    </div>
+    <h1>Yameen's Recipe Hub - Personal Meal Planning Assistant</h1>
+    <p>Student ID: 33120374</p>
+    <br>
+    <div>
+      <strong>Database Stats:</strong><br>
+      Users: <%= userCount %> | Recipes: <%= recipeCount %> | Inventory Items: <%= inventoryCount %>
+    </div>
+  </header>
+
+  <nav>
+    <h2>Recipes</h2>
+    <ul>
+      <li><a href="/api/recipes/list-33120374" target="_blank">View Recipes</a></li>
+      <li><a href="/api/recipes/add-33120374" target="_blank">Add Recipe</a></li>
+      <li><a href="/api/recipes/filter-33120374" target="_blank">Filter Recipes</a></li>
+      <li><a href="/api/recipes/delete-recipe-form-33120374" target="_blank">Delete Recipe</a></li>
+    </ul>
+    <h2>User Inventory</h2>
+    <ul>
+      <li><a href="/api/userinventory/list-33120374" target="_blank">View Inventory</a></li>
+      <li><a href="/api/userinventory/add-33120374" target="_blank">Add Inventory Item</a></li>
+      <li><a href="/api/userinventory/delete-inventory-item-form-33120374" target="_blank">Delete User Inventory Item</a></li>
+    </ul>
+  </nav>
+</body>
+</html>
