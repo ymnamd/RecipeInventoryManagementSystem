@@ -2,6 +2,7 @@ const express = require("express");
 const path = require("path");
 const connectDB = require("./db/connection");
 const userRoutes = require('./routes/userRoutes');
+const recipeRoutes = require('./routes/recipeRoutes');
 
 const VIEWS_PATH = path.join(__dirname, "/views/");
 const PORT_NUMBER = 3000;
@@ -29,6 +30,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // routes
 app.use('/', userRoutes);
+app.use('/', recipeRoutes);
 
 app.listen(PORT_NUMBER, function () {
     console.log(`Server running on port ${PORT_NUMBER}`);

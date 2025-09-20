@@ -1,0 +1,49 @@
+<html>
+
+<body>
+  <h1>Add a New Recipe</h1>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div style="color: red;"><%= error %></div>
+  <% } %>
+    <form id="newRecipeForm" action="/api/recipes/add-33120374" method="POST">
+  <label>Title:</label>
+  <input type="text" name="title" required><br>
+
+  <label>Chef:</label>
+  <input type="text" name="chef" required><br>
+
+  <label>Ingredients:</label>
+  <textarea name="ingredients" required></textarea><br>
+
+  <label>Instructions:</label>
+  <textarea name="instructions" required></textarea><br>
+
+  <label>Meal Type:</label>
+  <select name="mealType">
+    <option value="Breakfast">Breakfast</option>
+    <option value="Lunch">Lunch</option>
+    <option value="Dinner">Dinner</option>
+    <option value="Snack">Snack</option>
+  </select><br>
+
+  <label>Cuisine Type:</label>
+  <input type="text" name="cuisineType"><br>
+
+  <label>Prep Time (minutes):</label>
+  <input type="number" name="prepTime"><br>
+
+  <label>Difficulty:</label>
+  <select name="difficulty">
+    <option value="Easy">Easy</option>
+    <option value="Medium">Medium</option>
+    <option value="Hard">Hard</option>
+  </select><br>
+
+  <label>Servings:</label>
+  <input type="number" name="servings"><br>
+
+  <br><button type="submit">Add Recipe</button>
+</form>
+</body>
+
+</html>

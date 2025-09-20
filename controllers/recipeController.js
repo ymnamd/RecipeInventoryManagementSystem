@@ -1,0 +1,54 @@
+const User = require('../models/User');
+const Recipe = require('../models/Recipe');
+
+const recipeController = {
+    showNewRecipeForm: async (req, res) => {
+        const user = await User.findOne({ isLoggedIn: true });
+        if (!user) {
+            return res.redirect('/login-33120374');
+        }
+        res.render('new-recipe-form.ejs', { user, error: null });
+    },
+
+    createRecipe: async (req, res) => {
+        const user = await User.findOne({ isLoggedIn: true });
+        if (!user) {
+            return res.redirect('/login-33120374');
+        }
+        try {
+            const ingredients = req.body.ingredients.split(',').map(i => i.trim()).filter(i => i.length > 0);
+            const instructions = req.body.instructions.split(/\r?\n/).map(i => i.trim()).filter(i => i.length > 0);
+
+            const existing = await Recipe.findOne({ userId: user.userId, title: req.body.title });
+            if (existing) {
+                return res.render('new-recipe-form.ejs', { user, error: 'You already have a recipe with this title.' });
+            }
+
+            const recipe = new Recipe({
+                userId: user.userId,
+                title: req.body.title,
+                chef: req.body.chef,
+                ingredients,
+                instructions,
+                mealType: req.body.mealType,
+                cuisineType: req.body.cuisineType,
+                prepTime: req.body.prepTime,
+                difficulty: req.body.difficulty,
+                servings: req.body.servings,
+                createdDate: new Date()
+            });
+
+            await recipe.save();
+            res.redirect('/');
+        } catch (error) {
+            console.log('Recipe creation error:', error); 
+            let errorMessage = 'Recipe creation failed.';
+            if (error.name === 'ValidationError') {
+                errorMessage = Object.values(error.errors).map(e => e.message).join(', ');
+            }
+            res.render('new-recipe-form.ejs', { user, error: errorMessage });
+        }
+    }
+};
+
+module.exports = recipeController;

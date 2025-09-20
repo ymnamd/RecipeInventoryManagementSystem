@@ -4,7 +4,6 @@ const Schema = mongoose.Schema;
 const recipeSchema = new Schema({
   recipeId: {
     type: String,
-    required: true,
     unique: true,
     match: /^R-\d{5}$/ 
   },

@@ -1,6 +1,8 @@
 const User = require('../models/User');
 
+
 const userController = {
+
     showHomePage: async (req, res) => {
         const user = await User.findOne({ isLoggedIn: true });
         if (!user) {

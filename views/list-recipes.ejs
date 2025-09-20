@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recipes</title>
+    <style>
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 5px;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <h1>All Recipes</h1>
+
+  <% if (recipes.length === 0) { %>
+    <p>No recipes stored yet.</p>
+  <% } else { %>
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Chef</th>
+        <th>Ingredients</th>
+        <th>Instructions</th>
+        <th>Meal Type</th>
+        <th>Cuisine Type</th>
+        <th>Prep Time</th>
+        <th>Difficulty</th>
+        <th>Servings</th>
+        <th>Created Date</th>
+        <th>Action</th>
+      </tr>
+
+      <% recipes.forEach(recipe => { %>
+        <tr>
+          <td><%= recipe.recipeId %></td>
+          <td><%= recipe.title %></td>
+          <td><%= recipe.chef %></td>
+          <td>
+            <ul>
+              <% recipe.ingredients.forEach(ing => { %>
+                <li><%= ing %></li>
+              <% }) %>
+            </ul>
+          </td>
+          <td>
+            <ol>
+              <% recipe.instructions.forEach(step => { %>
+                <li><%= step %></li>
+              <% }) %>
+            </ol>
+          </td>
+          <td><%= recipe.mealType %></td>
+          <td><%= recipe.cuisineType %></td>
+          <td><%= recipe.prepTime %> min</td>
+          <td><%= recipe.difficulty %></td>
+          <td><%= recipe.servings %></td>
+          <td><%= recipe.createdDate %></td>
+          <td>
+            <!-- delete -->
+            <form action="/api/recipes/delete-33120374/<%= recipe.recipeId %>" method="POST">
+              <button type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+  <% } %>
+</body>
+</html>
