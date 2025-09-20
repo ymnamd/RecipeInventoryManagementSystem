@@ -14,7 +14,11 @@
   </style>
 </head>
 <body>
+
   <h1>All Recipes</h1>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div style="color: red; margin-bottom: 10px;"><%= error %></div>
+  <% } %>
 
   <% if (recipes.length === 0) { %>
     <p>No recipes stored yet.</p>

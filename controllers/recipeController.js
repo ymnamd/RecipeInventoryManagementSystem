@@ -48,7 +48,41 @@ const recipeController = {
             }
             res.render('new-recipe-form.ejs', { user, error: errorMessage });
         }
-    }
+    },
+
+    listRecipes: async (req, res) => {
+        try {
+            const recipes = await Recipe.find({});
+            res.render('list-recipes.ejs', { recipes });
+        } catch (error) {
+            res.render('list-recipes.ejs', { recipes: [], error: 'Failed to load recipes.' });
+        }
+    },
+
+    deleteRecipe: async (req, res) => {
+        try {
+            const recipe = await Recipe.findOne({ recipeId: req.params.recipeId });
+            if (!recipe) {
+                return res.render('delete-recipe-form.ejs', { notFound: true, error: null, success: null });
+            }
+            const result = await Recipe.deleteOne({ recipeId: req.params.recipeId });
+            if (result.deletedCount === 1) {
+                return res.render('delete-recipe-form.ejs', { notFound: null, error: null, success: 'Recipe deleted successfully.' });
+            } else {
+                return res.render('delete-recipe-form.ejs', { notFound: null, error: 'Recipe could not be deleted.', success: null });
+            }
+        } catch (error) {
+            return res.render('delete-recipe-form.ejs', { notFound: null, error: 'Failed to delete recipe.', success: null });
+        }
+    },
+
+    showDeleteRecipeForm: async function(req, res) {
+        const user = await User.findOne({ isLoggedIn: true });
+        if (!user) {
+            return res.redirect('/login-33120374');
+        }
+        res.render('delete-recipe-form.ejs', { error: null, success: null, notFound: null });
+    },
 };
 
 module.exports = recipeController;

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Delete Recipe</title>
+</head>
+<body>
+  <h1>Delete a Recipe by ID</h1>
+
+  <form id="deleteForm" method="POST">
+    <label for="recipeId">Recipe ID:</label>
+    <input type="text" id="recipeId" name="recipeId" required>
+    <button type="submit">Delete Recipe</button>
+  </form>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div style="color: red; margin-top: 10px;"><%= error %></div>
+  <% } %>
+  <% if (typeof success !== 'undefined' && success) { %>
+    <div style="color: green; margin-top: 10px;"><%= success %></div>
+  <% } %>
+  <% if (typeof notFound !== 'undefined' && notFound) { %>
+    <div style="color: orange; margin-top: 10px;">Recipe not found. Please check the Recipe ID.</div>
+  <% } %>
+
+  <script>
+    document.getElementById("deleteForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const id = document.getElementById("recipeId").value.trim();
+      if (!id) {
+        alert("Please enter a valid Recipe ID.");
+        return;
+      }
+      if (confirm('Are you sure you want to delete this recipe? This action cannot be undone.')) {
+        this.action = "/api/recipes/delete-33120374/" + encodeURIComponent(id);
+        this.submit();
+      }
+    });
+  </script>
+</body>
+</html>
