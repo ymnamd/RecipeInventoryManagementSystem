@@ -4,9 +4,8 @@ const Schema = mongoose.Schema;
 const userSchema = new Schema({
   userId: {
     type: String,
-    required: true,
     unique: true,
-    match: /^U-\d{5}$/, 
+    match: /^U-\d{5}$/,
   },
   email: {
     type: String,
@@ -49,6 +48,11 @@ const userSchema = new Schema({
       },
       message: props => `${props.value} is not a valid phone number!`
     }
+  }
+  ,
+  isLoggedIn: {
+    type: Boolean,
+    default: false
   }
 }, {
   timestamps: true 

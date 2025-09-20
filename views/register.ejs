@@ -9,6 +9,9 @@
 <body>
   <div class="container">
     <h2>User Registration</h2>
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div style="color: red;"><%= error %></div>
+    <% } %>
     <form action="/register-33120374" method="POST" id="registerForm">
       <div class="form-group">
         <label for="fullname">Full Name</label>

@@ -5,6 +5,10 @@ const userController = {
         res.render('register.ejs', { error: null });
     },
 
+    showLoginForm: (req, res) => {
+        res.render('login.ejs', { error: null });
+    },
+
     registerUser: async (req, res) => {
         try {
             const { fullname, email, phone, password, role } = req.body;
@@ -30,6 +34,7 @@ const userController = {
             res.redirect('/login-33120374');
 
         } catch (error) {
+            console.log('Registration error:', error); // Log error for debugging
             let errorMessage = 'Registration failed';
             
             if (error.name === 'ValidationError') {
@@ -42,6 +47,43 @@ const userController = {
                 error: errorMessage,
                 formData: req.body 
             });
+        }
+    }
+,
+    loginUser: async (req, res) => {
+        try {
+            const { email, password } = req.body;
+            const user = await User.findOne({ email });
+            if (!user) {
+                return res.render('login.ejs', { error: 'Account not found' });
+            }
+
+            if (user.password !== password) {
+                return res.render('login.ejs', { error: 'Invalid credentials' });
+            }
+
+            user.isLoggedIn = true;
+            await user.save();
+            return res.redirect('/');
+        } catch (err) {
+            return res.render('login.ejs', { error: 'Login failed' });
+        }
+    },
+
+    logoutUser: async (req, res) => {
+        try {
+            const email = req.query.email || req.body.email;
+            if (!email) {
+                return res.redirect('/login-33120374');
+            }
+            const user = await User.findOne({ email });
+            if (user) {
+                user.isLoggedIn = false;
+                await user.save();
+            }
+            return res.redirect('/login-33120374');
+        } catch (err) {
+            return res.redirect('/login-33120374');
         }
     }
 };
