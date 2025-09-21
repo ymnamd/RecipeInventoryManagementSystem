@@ -7,6 +7,9 @@ const recipeController = {
         if (!user) {
             return res.redirect('/api/users/login-33120374');
         }
+        if (user.role !== 'chef') {
+            return res.status(403).send('Access denied: Only chefs can manage recipes.');
+        }
         res.render('new-recipe-form.ejs', { user, error: null });
     },
 
@@ -14,6 +17,9 @@ const recipeController = {
         const user = await User.findOne({ isLoggedIn: true });
         if (!user) {
             return res.redirect('/api/users/login-33120374');
+        }
+        if (user.role !== 'chef') {
+            return res.status(403).send('Access denied: Only chefs can create recipes.');
         }
         try {
             const ingredients = req.body.ingredients.split(',').map(i => i.trim()).filter(i => i.length > 0);
@@ -52,20 +58,50 @@ const recipeController = {
 
     listRecipes: async (req, res) => {
         try {
-            const recipes = await Recipe.find({});
+            const user = await User.findOne({ isLoggedIn: true });
+            if (!user) {
+                return res.redirect('/api/users/login-33120374');
+            }
+            if (user.role !== 'chef') {
+                return res.status(403).send('Access denied: Only chefs can view recipes.');
+            }
+            const recipes = await Recipe.find({}); // show all recipes to chefs
             res.render('list-recipes.ejs', { recipes });
         } catch (error) {
             res.render('list-recipes.ejs', { recipes: [], error: 'Failed to load recipes.' });
         }
     },
 
+    listMyRecipes: async (req, res) => {
+        const user = await User.findOne({ isLoggedIn: true });
+        if (!user) {
+            return res.redirect('/api/users/login-33120374');
+        }
+        if (user.role !== 'chef') {
+            return res.status(403).send('Access denied: Only chefs can view their recipes.');
+        }
+        try {
+            const recipes = await Recipe.find({ userId: user.userId });
+            res.render('list-recipes.ejs', { recipes });
+        } catch (error) {
+            res.render('list-recipes.ejs', { recipes: [], error: 'Failed to load your recipes.' });
+        }
+    },
+
     deleteRecipe: async (req, res) => {
         try {
-            const recipe = await Recipe.findOne({ recipeId: req.params.recipeId });
+            const user = await User.findOne({ isLoggedIn: true });
+            if (!user) {
+                return res.redirect('/api/users/login-33120374');
+            }
+            if (user.role !== 'chef') {
+                return res.status(403).send('Access denied: Only chefs can delete recipes.');
+            }
+            const recipe = await Recipe.findOne({ recipeId: req.params.recipeId, userId: user.userId });
             if (!recipe) {
                 return res.render('delete-recipe-form.ejs', { notFound: true, error: null, success: null });
             }
-            const result = await Recipe.deleteOne({ recipeId: req.params.recipeId });
+            const result = await Recipe.deleteOne({ recipeId: req.params.recipeId, userId: user.userId });
             if (result.deletedCount === 1) {
                 return res.render('delete-recipe-form.ejs', { notFound: null, error: null, success: 'Recipe deleted successfully.' });
             } else {
@@ -81,6 +117,9 @@ const recipeController = {
         if (!user) {
             return res.redirect('/api/users/login-33120374');
         }
+        if (user.role !== 'chef') {
+            return res.status(403).send('Access denied: Only chefs can access recipe deletion.');
+        }
         res.render('delete-recipe-form.ejs', { error: null, success: null, notFound: null });
     },
 
@@ -88,6 +127,9 @@ const recipeController = {
         const user = await User.findOne({ isLoggedIn: true });
         if (!user) {
             return res.redirect('/api/users/login-33120374');
+        }
+        if (user.role !== 'chef') {
+            return res.status(403).send('Access denied: Only chefs can update recipes.');
         }
         try {
             const recipe = await Recipe.findOne({ recipeId: req.params.recipeId, userId: user.userId });
@@ -103,6 +145,9 @@ const recipeController = {
         const user = await User.findOne({ isLoggedIn: true });
         if (!user) {
             return res.redirect('/api/users/login-33120374');
+        }
+        if (user.role !== 'chef') {
+            return res.status(403).send('Access denied: Only chefs can update recipes.');
         }
         try {
             const recipe = await Recipe.findOne({ recipeId: req.params.recipeId, userId: user.userId });

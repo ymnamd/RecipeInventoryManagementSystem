@@ -45,7 +45,7 @@ const inventoryController = {
             return res.redirect('/api/users/login-33120374');
         }
         try {
-            const inventory = await UserInventory.find({ userId: user.userId });
+            const inventory = await UserInventory.find({}); // shared inventory for all users
             res.render('list-user-inventory.ejs', { inventory });
         } catch (error) {
             res.render('list-user-inventory.ejs', { inventory: [], error: 'Failed to load inventory.' });
@@ -134,7 +134,7 @@ const inventoryController = {
         }
         const today = new Date();
         const soon = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
-        const items = await UserInventory.find({ userId: user.userId, expirationDate: { $lte: soon, $gte: today } });
+        const items = await UserInventory.find({ expirationDate: { $lte: soon, $gte: today } });
         res.render('list-user-inventory.ejs', { inventory: items, expiringSoon: true });
     },
     lowStock: async (req, res) => {
@@ -142,7 +142,7 @@ const inventoryController = {
         if (!user) {
             return res.redirect('/api/users/login-33120374');
         }
-        const items = await UserInventory.find({ userId: user.userId, quantity: { $lte: 2 } });
+        const items = await UserInventory.find({ quantity: { $lte: 2 } });
         res.render('list-user-inventory.ejs', { inventory: items, lowStock: true });
     },
     inventoryValue: async (req, res) => {
@@ -151,7 +151,6 @@ const inventoryController = {
             return res.redirect('/api/users/login-33120374');
         }
         const result = await UserInventory.aggregate([
-            { $match: { userId: user.userId } },
             { $group: { _id: null, total: { $sum: "$cost" } } }
         ]);
         const total = result[0] ? result[0].total : 0;

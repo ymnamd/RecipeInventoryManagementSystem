@@ -10,5 +10,6 @@ router.get('/api/recipes/delete-recipe-form-33120374', recipeController.showDele
 router.post('/api/recipes/delete-33120374/:recipeId', recipeController.deleteRecipe);
 router.get('/api/recipes/update-recipe-form-33120374', recipeController.showUpdateRecipeForm);
 router.post('/api/recipes/update-33120374/:recipeId', recipeController.updateRecipe);
+router.get('/api/recipes/my-recipes-33120374', recipeController.listMyRecipes);
 
 module.exports = router;
