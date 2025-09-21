@@ -83,6 +83,52 @@ const recipeController = {
         }
         res.render('delete-recipe-form.ejs', { error: null, success: null, notFound: null });
     },
+
+    showUpdateRecipeForm: async (req, res) => {
+        const user = await User.findOne({ isLoggedIn: true });
+        if (!user) {
+            return res.redirect('/api/users/login-33120374');
+        }
+        try {
+            const recipe = await Recipe.findOne({ recipeId: req.params.recipeId, userId: user.userId });
+            if (!recipe) {
+                return res.render('update-recipe-form.ejs', { recipe: null, error: 'Recipe not found.', success: null });
+            }
+            res.render('update-recipe-form.ejs', { recipe, error: null, success: null });
+        } catch (error) {
+            res.render('update-recipe-form.ejs', { recipe: null, error: 'Failed to load recipe.', success: null });
+        }
+    },
+    updateRecipe: async (req, res) => {
+        const user = await User.findOne({ isLoggedIn: true });
+        if (!user) {
+            return res.redirect('/api/users/login-33120374');
+        }
+        try {
+            const recipe = await Recipe.findOne({ recipeId: req.params.recipeId, userId: user.userId });
+            if (!recipe) {
+                return res.render('update-recipe-form.ejs', { recipe: null, error: 'Recipe not found.', success: null });
+            }
+            recipe.title = req.body.title;
+            recipe.chef = req.body.chef;
+            recipe.ingredients = req.body.ingredients.split(',').map(i => i.trim()).filter(i => i.length > 0);
+            recipe.instructions = req.body.instructions.split(/\r?\n/).map(i => i.trim()).filter(i => i.length > 0);
+            recipe.mealType = req.body.mealType;
+            recipe.cuisineType = req.body.cuisineType;
+            recipe.prepTime = req.body.prepTime;
+            recipe.difficulty = req.body.difficulty;
+            recipe.servings = req.body.servings;
+            await recipe.save();
+            res.render('update-recipe-form.ejs', { recipe, error: null, success: 'Recipe updated successfully.' });
+        } catch (error) {
+            let errorMessage = 'Failed to update recipe.';
+            if (error.name === 'ValidationError') {
+                errorMessage = Object.values(error.errors).map(e => e.message).join(', ');
+            }
+            const recipe = await Recipe.findOne({ recipeId: req.params.recipeId, userId: user.userId });
+            res.render('update-recipe-form.ejs', { recipe, error: errorMessage, success: null });
+        }
+    },
 };
 
 module.exports = recipeController;
