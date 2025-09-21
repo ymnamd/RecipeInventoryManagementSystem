@@ -6,7 +6,7 @@ const userController = {
     showHomePage: async (req, res) => {
         const user = await User.findOne({ isLoggedIn: true });
         if (!user) {
-            return res.redirect('/login-33120374');
+            return res.redirect('/api/users/login-33120374');
         }
 
         const UserModel = require('../models/User');
@@ -56,7 +56,7 @@ const userController = {
 
             await user.save();
 
-            res.redirect('/login-33120374');
+            res.redirect('/api/users/login-33120374');
 
         } catch (error) {
             let errorMessage = 'Registration failed';
@@ -98,16 +98,16 @@ const userController = {
         try {
             const email = req.query.email || req.body.email;
             if (!email) {
-                return res.redirect('/login-33120374');
+                return res.redirect('/api/users/login-33120374');
             }
             const user = await User.findOne({ email });
             if (user) {
                 user.isLoggedIn = false;
                 await user.save();
             }
-            return res.redirect('/login-33120374');
+            return res.redirect('/api/users/login-33120374');
         } catch (err) {
-            return res.redirect('/login-33120374');
+            return res.redirect('/api/users/login-33120374');
         }
     }
 };

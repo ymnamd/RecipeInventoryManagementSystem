@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <title>Recipes</title>
     <style>
@@ -63,7 +63,7 @@
           <td><%= recipe.prepTime %> min</td>
           <td><%= recipe.difficulty %></td>
           <td><%= recipe.servings %></td>
-          <td><%= recipe.createdDate %></td>
+          <td><%= recipe.createdDate ? new Date(recipe.createdDate).toISOString().slice(0,10) : "N/A" %></td>
           <td>
             <!-- delete -->
             <form action="/api/recipes/delete-33120374/<%= recipe.recipeId %>" method="POST">

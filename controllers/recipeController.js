@@ -5,7 +5,7 @@ const recipeController = {
     showNewRecipeForm: async (req, res) => {
         const user = await User.findOne({ isLoggedIn: true });
         if (!user) {
-            return res.redirect('/login-33120374');
+            return res.redirect('/api/users/login-33120374');
         }
         res.render('new-recipe-form.ejs', { user, error: null });
     },
@@ -13,7 +13,7 @@ const recipeController = {
     createRecipe: async (req, res) => {
         const user = await User.findOne({ isLoggedIn: true });
         if (!user) {
-            return res.redirect('/login-33120374');
+            return res.redirect('/api/users/login-33120374');
         }
         try {
             const ingredients = req.body.ingredients.split(',').map(i => i.trim()).filter(i => i.length > 0);
@@ -79,7 +79,7 @@ const recipeController = {
     showDeleteRecipeForm: async function(req, res) {
         const user = await User.findOne({ isLoggedIn: true });
         if (!user) {
-            return res.redirect('/login-33120374');
+            return res.redirect('/api/users/login-33120374');
         }
         res.render('delete-recipe-form.ejs', { error: null, success: null, notFound: null });
     },

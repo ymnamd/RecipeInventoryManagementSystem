@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Delete Inventory Item</title>
+</head>
+<body>
+  <h1>Delete a User Inventory Item by ID</h1>
+
+  <form id="deleteForm" method="POST">
+    <label for="inventoryId">Inventory ID:</label>
+    <input type="text" id="inventoryId" name="inventoryId" required>
+    <button type="submit">Delete Inventory</button>
+  </form>
+
+  <script>
+    document.getElementById("deleteForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const id = document.getElementById("inventoryId").value.trim();
+      if (!id) {
+        alert("Please enter a valid Inventory ID.");
+        return;
+      }
+      this.action = "/api/userinventory/delete-33120374/" + encodeURIComponent(id);
+      this.submit();
+    });
+  </script>
+</body>
+</html>

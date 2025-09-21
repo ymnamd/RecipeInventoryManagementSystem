@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>User Inventory</title>
+  <style>
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 5px;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    .total-row {
+      font-weight: bold;
+      background-color: #f2f2f2;
+    }
+    .group-row {
+      background-color: #f2f2f2;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    .expired {
+      background-color: #4a0f0f;
+      color: white;
+    }
+    .close-expiry {
+      background-color: #ff4d4d;
+      color: white;
+    }
+    .moderate-expiry {
+      background-color: #ffc800;
+      color: black;
+    }
+    .fresh {
+      background-color: #90ee90;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>All User Inventory Items</h1>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div style="color: red; margin-bottom: 10px;"><%= error %></div>
+  <% } %>
+  <% if (typeof expiringSoon !== 'undefined' && expiringSoon) { %>
+    <div style="color: orange; margin-bottom: 10px;">Showing items expiring soon (within 7 days).</div>
+  <% } %>
+  <% if (typeof lowStock !== 'undefined' && lowStock) { %>
+    <div style="color: red; margin-bottom: 10px;">Showing low stock items (quantity ≤ 2).</div>
+  <% } %>
+  <% if (typeof totalValue !== 'undefined') { %>
+    <div style="color: green; margin-bottom: 10px;">Total Inventory Value: $<%= totalValue.toFixed(2) %></div>
+  <% } %>
+
+  <% if (inventory.length === 0) { %>
+    <p>No inventory items stored yet.</p>
+  <% } else { %>
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>User ID</th>
+        <th>Ingredient Name</th>
+        <th>Quantity</th>
+        <th>Unit</th>
+        <th>Category</th>
+        <th>Purchase Date</th>
+        <th>Expiration Date</th>
+        <th>Location</th>
+        <th>Cost</th>
+        <th>Created Date</th>
+        <th>Action</th>
+      </tr>
+
+      <% 
+        let totalValue = 0;
+        const grouped = {};
+        inventory.forEach(item => {
+          if (!grouped[item.category]) grouped[item.category] = [];
+          grouped[item.category].push(item);
+        });
+      %>
+
+      <% for (let category in grouped) { %>
+        <tr class="group-row">
+          <td colspan="12">Category: <%= category %></td>
+        </tr>
+
+        <% grouped[category].forEach(item => { 
+             totalValue += item.cost; 
+
+             // decide class based on expiration
+             let rowClass = "fresh"; 
+             if (item.expirationDate) {
+               const today = new Date();
+               const exp = new Date(item.expirationDate);
+               const diffDays = Math.floor((exp - today) / (1000 * 60 * 60 * 24));
+
+               if (diffDays < 0) {
+                 rowClass = "expired"; // past expiry
+               } else if (diffDays <= 3) {
+                 rowClass = "close-expiry"; // 3 days or less
+               } else if (diffDays <= 7) {
+                 rowClass = "moderate-expiry"; // 4–7 days
+               } else {
+                 rowClass = "fresh"; // more than 7 days
+               }
+             }
+        %>
+          <tr class="<%= rowClass %>">
+            <td><%= item.inventoryId %></td>
+            <td><%= item.userId %></td>
+            <td><%= item.ingredientName %></td>
+            <td><%= item.quantity %></td>
+            <td><%= item.unit %></td>
+            <td><%= item.category %></td>
+            <td><%= item.purchaseDate ? new Date(item.purchaseDate).toISOString().slice(0,10) : "N/A" %></td>
+            <td><%= item.expirationDate ? new Date(item.expirationDate).toISOString().slice(0,10) : "N/A" %></td>
+            <td><%= item.location %></td>
+            <td>$<%= item.cost.toFixed(2) %></td>
+            <td><%= item.createdDate ? new Date(item.createdDate).toISOString().slice(0,10) : "N/A" %></td>
+            <td>
+              <form action="/api/userinventory/delete-33120374/<%= item.inventoryId %>" method="POST">
+                <button type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      <% } %>
+
+      <tr class="total-row">
+        <td colspan="9">Total Inventory Value</td>
+        <td colspan="3">$<%= totalValue.toFixed(2) %></td>
+      </tr>
+    </table>
+  <% } %>
+</body>
+</html>

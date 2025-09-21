@@ -11,7 +11,7 @@
     Welcome, <%= user.fullname %> <br>
     Email: <%= user.email %> <br>
     User ID: <%= user.userId %> <br>
-    <a href="/logout-33120374?email=<%= user.email %>" style="text-decoration: underline;">Logout</a>
+  <a href="/api/users/logout-33120374?email=<%= user.email %>" style="text-decoration: underline;">Logout</a>
     </div>
     <h1>Yameen's Recipe Hub - Personal Meal Planning Assistant</h1>
     <p>Student ID: 33120374</p>
@@ -32,9 +32,10 @@
     </ul>
     <h2>User Inventory</h2>
     <ul>
-      <li><a href="/api/userinventory/list-33120374" target="_blank">View Inventory</a></li>
-      <li><a href="/api/userinventory/add-33120374" target="_blank">Add Inventory Item</a></li>
-      <li><a href="/api/userinventory/delete-inventory-item-form-33120374" target="_blank">Delete User Inventory Item</a></li>
+  <li><a href="/api/userinventory/list-33120374" target="_blank">View Inventory</a></li>
+  <li><a href="/api/userinventory/add-33120374" target="_blank">Add Inventory Item</a></li>
+  <li><a href="/api/userinventory/update-inventory-item-form-33120374" target="_blank">Update Inventory Item</a></li>
+  <li><a href="/api/userinventory/delete-inventory-item-form-33120374" target="_blank">Delete User Inventory Item</a></li>
     </ul>
   </nav>
 </body>

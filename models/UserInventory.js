@@ -4,7 +4,6 @@ const Schema = mongoose.Schema;
 const userInventorySchema = new Schema({
   inventoryId: {
     type: String,
-    required: true,
     unique: true,
     match: /^I-\d{5}$/ 
   },

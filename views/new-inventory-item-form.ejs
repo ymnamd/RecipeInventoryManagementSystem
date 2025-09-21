@@ -1,0 +1,39 @@
+<html lang="en">
+  <head>
+    <title>Add New User Inventory Item</title>
+  </head>
+  <body>
+    <h1>Add a New User Inventory Item</h1>
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div style="color: red; margin-bottom: 10px;"><%= error %></div>
+    <% } %>
+    <form id="newInventoryItemForm" action="/api/userinventory/add-33120374" method="POST">
+
+      <label>Ingredient Name:</label>
+      <input type="text" name="ingredientName" required><br>
+
+      <label>Quantity:</label>
+      <input type="number" step="any" name="quantity" required><br>
+
+      <label>Unit:</label>
+      <input type="text" name="unit" required><br>
+
+      <label>Category:</label>
+      <input type="text" name="category"><br>
+
+      <label>Purchase Date:</label>
+      <input type="date" name="purchaseDate"><br>
+
+      <label>Expiration Date:</label>
+      <input type="date" name="expirationDate"><br>
+
+      <label>Location:</label>
+      <input type="text" name="location"><br>
+
+      <label>Cost:</label>
+      <input type="number" step="0.01" name="cost"><br>
+
+      <br><button type="submit">Add Inventory Item</button>
+    </form>
+  </body>
+</html>
